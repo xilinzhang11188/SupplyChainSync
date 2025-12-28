@@ -7,6 +7,8 @@ import { useApp } from '../context/AppContext';
 const Header = ({ onMenuClick }: { onMenuClick: () => void }) => {
   const { currentUser } = useApp();
 
+  if (!currentUser) return null;
+
   return (
     <header className="h-16 bg-slate-900/50 backdrop-blur-xl border-b border-white/10 flex items-center justify-between px-4 md:px-8 sticky top-0 z-30">
       <div className="flex items-center gap-4">

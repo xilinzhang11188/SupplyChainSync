@@ -12,31 +12,31 @@ const UserManagement = () => {
     <div className="space-y-8 animate-in fade-in duration-500">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-white">User Management</h1>
-          <p className="text-slate-400 mt-1">Manage team access and permissions</p>
+          <h1 className="text-3xl font-bold text-slate-900">User Management</h1>
+          <p className="text-slate-600 mt-1">Manage team access and permissions</p>
         </div>
       </div>
 
-      <div className="bg-slate-900/50 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden">
+      <div className="bg-slate-50 border-2 border-slate-300 rounded-2xl overflow-hidden shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-white/10 bg-white/5">
-                <th className="p-4 text-sm font-medium text-slate-400">User</th>
-                <th className="p-4 text-sm font-medium text-slate-400">Role</th>
-                <th className="p-4 text-sm font-medium text-slate-400">Email</th>
-                <th className="p-4 text-sm font-medium text-slate-400">Status</th>
-                <th className="p-4 text-sm font-medium text-slate-400 text-right">Actions</th>
+              <tr className="border-b border-slate-300 bg-white">
+                <th className="p-4 text-sm font-medium text-slate-700">User</th>
+                <th className="p-4 text-sm font-medium text-slate-700">Role</th>
+                <th className="p-4 text-sm font-medium text-slate-700">Email</th>
+                <th className="p-4 text-sm font-medium text-slate-700">Status</th>
+                <th className="p-4 text-sm font-medium text-slate-700 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/5">
+            <tbody className="divide-y divide-slate-200 bg-white">
               {MOCK_USERS.map((user) => {
-                const isCurrent = user.id === currentUser.id;
+                const isCurrent = currentUser ? user.id === currentUser.id : false;
                 return (
-                  <tr key={user.id} className={`hover:bg-white/5 transition-colors ${isCurrent ? 'bg-blue-500/5' : ''}`}>
+                  <tr key={user.id} className={`hover:bg-slate-100 transition-colors ${isCurrent ? 'bg-blue-50' : ''}`}>
                     <td className="p-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center overflow-hidden border border-white/10">
+                        <div className="w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center overflow-hidden border border-slate-300">
                           {user.avatar ? (
                             <img src={user.avatar} alt={user.name} className="w-full h-full object-cover" />
                           ) : (
@@ -44,7 +44,7 @@ const UserManagement = () => {
                           )}
                         </div>
                         <div>
-                          <div className="font-medium text-white flex items-center gap-2">
+                          <div className="font-medium text-slate-900 flex items-center gap-2">
                             {user.name}
                             {isCurrent && (
                               <span className="text-[10px] bg-blue-500 text-white px-1.5 py-0.5 rounded-full">YOU</span>
@@ -69,7 +69,7 @@ const UserManagement = () => {
                       </div>
                     </td>
                     <td className="p-4">
-                      <div className="flex items-center gap-2 text-slate-400 text-sm">
+                      <div className="flex items-center gap-2 text-slate-600 text-sm">
                         <Mail size={14} />
                         {user.email}
                       </div>
@@ -83,7 +83,7 @@ const UserManagement = () => {
                       {!isCurrent && (
                         <button 
                           onClick={() => switchUser(user.id)}
-                          className="text-xs bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 px-3 py-1.5 rounded-lg transition-colors"
+                          className="text-xs bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 px-3 py-1.5 rounded-lg transition-colors"
                         >
                           Switch to User
                         </button>

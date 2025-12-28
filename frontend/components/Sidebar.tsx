@@ -2,14 +2,15 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { 
-  LayoutDashboard, 
-  Package, 
-  TrendingUp, 
-  Calculator, 
-  Upload, 
-  Users, 
+import { usePathname, useRouter } from 'next/navigation';
+import { useApp } from '../context/AppContext';
+import {
+  LayoutDashboard,
+  Package,
+  TrendingUp,
+  Calculator,
+  Upload,
+  Users,
   Settings,
   LogOut,
   Menu,
@@ -18,6 +19,13 @@ import {
 
 const Sidebar = ({ isOpen, setIsOpen }: { isOpen: boolean; setIsOpen: (open: boolean) => void }) => {
   const pathname = usePathname();
+  const router = useRouter();
+  const { logout } = useApp();
+
+  const handleLogout = () => {
+    logout();
+    router.push('/login');
+  };
 
   const navItems = [
     { name: 'Dashboard', href: '/', icon: LayoutDashboard },
@@ -88,7 +96,10 @@ const Sidebar = ({ isOpen, setIsOpen }: { isOpen: boolean; setIsOpen: (open: boo
         </nav>
 
         <div className="absolute bottom-0 left-0 w-full p-4 border-t border-white/10">
-          <button className="flex items-center gap-3 px-4 py-3 w-full rounded-xl text-slate-400 hover:bg-red-500/10 hover:text-red-400 transition-colors">
+          <button
+            onClick={handleLogout}
+            className="flex items-center gap-3 px-4 py-3 w-full rounded-xl text-slate-400 hover:bg-red-500/10 hover:text-red-400 transition-colors"
+          >
             <LogOut size={20} />
             <span className="font-medium">Sign Out</span>
           </button>

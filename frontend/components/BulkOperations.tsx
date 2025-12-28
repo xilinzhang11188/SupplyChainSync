@@ -113,20 +113,20 @@ const BulkOperations = () => {
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
       <div>
-        <h1 className="text-3xl font-bold text-white">Bulk Operations</h1>
-        <p className="text-slate-400 mt-1">Import and export inventory data via Excel</p>
+        <h1 className="text-3xl font-bold text-slate-900">Bulk Operations</h1>
+        <p className="text-slate-600 mt-1">Import and export inventory data via Excel</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Import Section */}
-        <div className="bg-slate-900/50 backdrop-blur-xl border border-white/10 rounded-2xl p-8">
+        <div className="bg-slate-50 border-2 border-slate-300 rounded-2xl p-8 shadow-sm">
           <div className="flex items-center gap-3 mb-6">
             <div className="p-3 bg-blue-500/20 rounded-xl text-blue-400">
               <Upload size={24} />
             </div>
             <div>
-              <h2 className="text-xl font-bold text-white">Import Inventory</h2>
-              <p className="text-sm text-slate-400">Upload .xlsx or .csv files</p>
+              <h2 className="text-xl font-bold text-slate-900">Import Inventory</h2>
+              <p className="text-sm text-slate-600">Upload .xlsx or .csv files</p>
             </div>
           </div>
 
@@ -134,17 +134,17 @@ const BulkOperations = () => {
             className={`
               border-2 border-dashed rounded-2xl p-10 text-center transition-all duration-300
               ${dragActive 
-                ? 'border-blue-500 bg-blue-500/10' 
-                : 'border-white/10 hover:border-white/20 hover:bg-white/5'}
+                ? 'border-blue-500 bg-blue-100'
+                : 'border-slate-300 hover:border-slate-400 hover:bg-slate-100'}
             `}
             onDragEnter={handleDrag}
             onDragLeave={handleDrag}
             onDragOver={handleDrag}
             onDrop={handleDrop}
           >
-            <FileSpreadsheet className="mx-auto text-slate-500 mb-4" size={48} />
-            <p className="text-lg font-medium text-white mb-2">Drag and drop your file here</p>
-            <p className="text-sm text-slate-400 mb-6">or click to browse from your computer</p>
+            <FileSpreadsheet className="mx-auto text-slate-400 mb-4" size={48} />
+            <p className="text-lg font-medium text-slate-900 mb-2">Drag and drop your file here</p>
+            <p className="text-sm text-slate-600 mb-6">or click to browse from your computer</p>
             
             <input
               type="file"
@@ -155,7 +155,7 @@ const BulkOperations = () => {
             />
             <label
               htmlFor="file-upload"
-              className="inline-block px-6 py-3 bg-white text-slate-900 rounded-xl font-bold hover:bg-slate-200 transition-colors cursor-pointer"
+              className="inline-block px-6 py-3 bg-slate-900 text-white rounded-xl font-bold hover:bg-slate-800 transition-colors cursor-pointer"
             >
               Select File
             </label>
@@ -175,8 +175,8 @@ const BulkOperations = () => {
             </div>
           )}
 
-          <div className="mt-8 pt-6 border-t border-white/10">
-            <p className="text-sm text-slate-400 mb-4">Need the correct format?</p>
+          <div className="mt-8 pt-6 border-t border-slate-300">
+            <p className="text-sm text-slate-600 mb-4">Need the correct format?</p>
             <button 
               onClick={downloadTemplate}
               className="text-blue-400 hover:text-blue-300 text-sm font-medium flex items-center gap-2 transition-colors"
@@ -188,23 +188,23 @@ const BulkOperations = () => {
         </div>
 
         {/* Export Section */}
-        <div className="bg-slate-900/50 backdrop-blur-xl border border-white/10 rounded-2xl p-8 flex flex-col">
+        <div className="bg-slate-50 border-2 border-slate-300 rounded-2xl p-8 flex flex-col shadow-sm">
           <div className="flex items-center gap-3 mb-6">
             <div className="p-3 bg-purple-500/20 rounded-xl text-purple-400">
               <Download size={24} />
             </div>
             <div>
-              <h2 className="text-xl font-bold text-white">Export Data</h2>
-              <p className="text-sm text-slate-400">Download current inventory state</p>
+              <h2 className="text-xl font-bold text-slate-900">Export Data</h2>
+              <p className="text-sm text-slate-600">Download current inventory state</p>
             </div>
           </div>
 
-          <div className="flex-1 flex flex-col justify-center items-center text-center p-8 bg-white/5 rounded-2xl border border-white/5">
+          <div className="flex-1 flex flex-col justify-center items-center text-center p-8 bg-white rounded-2xl border border-slate-200">
             <div className="w-20 h-20 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center mb-6 shadow-lg shadow-purple-500/20">
               <FileSpreadsheet className="text-white" size={32} />
             </div>
-            <h3 className="text-xl font-bold text-white mb-2">Full Inventory Report</h3>
-            <p className="text-slate-400 mb-8 max-w-xs">
+            <h3 className="text-xl font-bold text-slate-900 mb-2">Full Inventory Report</h3>
+            <p className="text-slate-600 mb-8 max-w-xs">
               Export all {inventory.length} items across all locations including quantities, values, and notes.
             </p>
             <button

@@ -5,11 +5,16 @@ import { InventoryItem, SalesForecast, User, InventoryLog, CostCalculation } fro
 import { MOCK_INVENTORY, MOCK_FORECASTS, MOCK_USERS, MOCK_LOGS } from '../lib/mockData';
 
 interface AppContextType {
-  currentUser: User;
+  currentUser: User | null;
+  isAuthenticated: boolean;
   inventory: InventoryItem[];
   forecasts: SalesForecast[];
   logs: InventoryLog[];
   calculations: CostCalculation[];
+  
+  // Auth Actions
+  login: (email: string, password: string) => Promise<boolean>;
+  logout: () => void;
   
   // Actions
   addInventoryItem: (item: Omit<InventoryItem, 'id' | 'lastUpdated'>) => void;
@@ -29,14 +34,45 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export const AppProvider = ({ children }: { children: ReactNode }) => {
   // Initialize state with mock data
-  const [currentUser, setCurrentUser] = useState<User>(MOCK_USERS[0]);
+  const [currentUser, setCurrentUser] = useState<User | null>(null);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [inventory, setInventory] = useState<InventoryItem[]>(MOCK_INVENTORY);
   const [forecasts, setForecasts] = useState<SalesForecast[]>(MOCK_FORECASTS);
   const [logs, setLogs] = useState<InventoryLog[]>(MOCK_LOGS);
   const [calculations, setCalculations] = useState<CostCalculation[]>([]);
 
+  // Check for stored auth on mount
+  useEffect(() => {
+    const storedUser = localStorage.getItem('scmsync_user');
+    if (storedUser) {
+      setCurrentUser(JSON.parse(storedUser));
+      setIsAuthenticated(true);
+    }
+  }, []);
+
+  // Auth Actions
+  const login = async (email: string, password: string): Promise<boolean> => {
+    // Simple mock authentication
+    const user = MOCK_USERS.find(u => u.email === email);
+    if (user && password === 'password') {
+      setCurrentUser(user);
+      setIsAuthenticated(true);
+      localStorage.setItem('scmsync_user', JSON.stringify(user));
+      return true;
+    }
+    return false;
+  };
+
+  const logout = () => {
+    setCurrentUser(null);
+    setIsAuthenticated(false);
+    localStorage.removeItem('scmsync_user');
+  };
+
   // Inventory Actions
   const addInventoryItem = (itemData: Omit<InventoryItem, 'id' | 'lastUpdated'>) => {
+    if (!currentUser) return;
+    
     const newItem: InventoryItem = {
       ...itemData,
       id: Math.random().toString(36).substr(2, 9),
@@ -62,7 +98,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
 
   const updateInventoryItem = (id: string, updates: Partial<InventoryItem>, note?: string) => {
     const item = inventory.find(i => i.id === id);
-    if (!item) return;
+    if (!item || !currentUser) return;
 
     const updatedItem = { ...item, ...updates, lastUpdated: new Date().toISOString() };
     
@@ -88,7 +124,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
 
   const deleteInventoryItem = (id: string) => {
     const item = inventory.find(i => i.id === id);
-    if (!item) return;
+    if (!item || !currentUser) return;
 
     setInventory(prev => prev.filter(i => i.id !== id));
     
@@ -143,10 +179,13 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
   return (
     <AppContext.Provider value={{
       currentUser,
+      isAuthenticated,
       inventory,
       forecasts,
       logs,
       calculations,
+      login,
+      logout,
       addInventoryItem,
       updateInventoryItem,
       deleteInventoryItem,

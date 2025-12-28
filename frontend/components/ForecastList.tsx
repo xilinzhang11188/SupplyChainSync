@@ -50,8 +50,8 @@ const ForecastList = () => {
     <div className="space-y-6 animate-in fade-in duration-500">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-white">Sales Forecasts</h1>
-          <p className="text-slate-400 mt-1">Plan ahead and prevent stockouts</p>
+          <h1 className="text-3xl font-bold text-slate-900">Sales Forecasts</h1>
+          <p className="text-slate-600 mt-1">Plan ahead and prevent stockouts</p>
         </div>
         <button
           onClick={handleAdd}
@@ -70,12 +70,12 @@ const ForecastList = () => {
           return (
             <div 
               key={item.forecastId}
-              className="bg-slate-900/50 backdrop-blur-xl border border-white/10 rounded-2xl p-6 relative overflow-hidden group hover:bg-white/5 transition-all duration-300"
+              className="bg-slate-50 border-2 border-slate-300 rounded-2xl p-6 relative overflow-hidden group hover:shadow-lg transition-all duration-300"
             >
               <div className="flex justify-between items-start mb-4">
                 <div>
-                  <h3 className="text-xl font-bold text-white">{item.productName}</h3>
-                  <p className="text-slate-400 text-sm flex items-center gap-2 mt-1">
+                  <h3 className="text-xl font-bold text-slate-900">{item.productName}</h3>
+                  <p className="text-slate-600 text-sm flex items-center gap-2 mt-1">
                     <TrendingUp size={14} />
                     Period: {forecast.period}
                   </p>
@@ -97,13 +97,13 @@ const ForecastList = () => {
               </div>
 
               <div className="grid grid-cols-2 gap-4 mb-6">
-                <div className="bg-slate-800/50 rounded-xl p-3 border border-white/5">
-                  <p className="text-xs text-slate-400 mb-1">Target</p>
-                  <p className="text-2xl font-mono text-white">{item.target}</p>
+                <div className="bg-white rounded-xl p-3 border border-slate-200">
+                  <p className="text-xs text-slate-600 mb-1">Target</p>
+                  <p className="text-2xl font-mono text-slate-900">{item.target}</p>
                 </div>
-                <div className="bg-slate-800/50 rounded-xl p-3 border border-white/5">
-                  <p className="text-xs text-slate-400 mb-1">Current Stock</p>
-                  <p className="text-2xl font-mono text-white">{item.actual}</p>
+                <div className="bg-white rounded-xl p-3 border border-slate-200">
+                  <p className="text-xs text-slate-600 mb-1">Current Stock</p>
+                  <p className="text-2xl font-mono text-slate-900">{item.actual}</p>
                 </div>
               </div>
 
@@ -136,7 +136,7 @@ const ForecastList = () => {
         })}
 
         {adequacyData.length === 0 && (
-          <div className="col-span-full text-center py-12 text-slate-500 bg-slate-900/30 rounded-2xl border border-white/5 border-dashed">
+          <div className="col-span-full text-center py-12 text-slate-600 bg-slate-100 rounded-2xl border-2 border-slate-300 border-dashed">
             <TrendingUp size={48} className="mx-auto mb-4 opacity-20" />
             <p className="text-lg font-medium">No active forecasts</p>
             <p className="text-sm mt-2">Create a forecast to track stock adequacy against sales targets.</p>
