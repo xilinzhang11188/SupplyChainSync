@@ -9,7 +9,8 @@ class Location(str, enum.Enum):
     CHINA = "China"
     MEXICO = "Mexico"
     US_DC = "US_DC"
-    GARAGE = "Garage"
+    US_FACTORY = "US_Factory"
+    PRIVATE_STORAGE = "Private_Storage"
     IN_TRANSIT = "InTransit"
 
 

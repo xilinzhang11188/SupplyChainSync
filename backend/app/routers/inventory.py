@@ -1,4 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi.encoders import jsonable_encoder
+from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
 from typing import List, Optional
 from datetime import datetime
@@ -26,7 +28,7 @@ def check_location_access(user: User, item_location: str) -> bool:
     return False  # Viewer has read-only access
 
 
-@router.get("", response_model=List[InventoryItemResponse])
+@router.get("")
 async def get_inventory(
     location: Optional[Location] = None,
     item_type: Optional[ItemType] = None,
@@ -45,7 +47,24 @@ async def get_inventory(
     if item_type:
         query = query.filter(InventoryItem.type == item_type)
     
-    return query.all()
+    items = query.all()
+    
+    # Convert to camelCase for frontend
+    result = []
+    for item in items:
+        result.append({
+            'id': item.id,
+            'name': item.name,
+            'location': item.location.value,
+            'type': item.type.value,
+            'quantity': item.quantity,
+            'reorderThreshold': item.reorder_threshold,
+            'unitCost': item.unit_cost,
+            'notes': item.notes,
+            'lastUpdated': item.last_updated.isoformat() if item.last_updated else None
+        })
+    
+    return JSONResponse(content=result)
 
 
 @router.get("/{item_id}", response_model=InventoryItemResponse)
@@ -67,7 +86,7 @@ async def get_inventory_item(
     return item
 
 
-@router.post("", response_model=InventoryItemResponse, status_code=status.HTTP_201_CREATED)
+@router.post("", status_code=status.HTTP_201_CREATED)
 async def create_inventory_item(
     item_data: InventoryItemCreate,
     db: Session = Depends(get_db),
@@ -100,10 +119,24 @@ async def create_inventory_item(
     
     db.commit()
     db.refresh(item)
-    return item
+    
+    # Convert to camelCase for frontend
+    result = {
+        'id': item.id,
+        'name': item.name,
+        'location': item.location.value,
+        'type': item.type.value,
+        'quantity': item.quantity,
+        'reorderThreshold': item.reorder_threshold,
+        'unitCost': item.unit_cost,
+        'notes': item.notes,
+        'lastUpdated': item.last_updated.isoformat() if item.last_updated else None
+    }
+    
+    return JSONResponse(content=result, status_code=201)
 
 
-@router.put("/{item_id}", response_model=InventoryItemResponse)
+@router.put("/{item_id}")
 async def update_inventory_item(
     item_id: str,
     item_data: InventoryItemUpdate,
@@ -144,7 +177,21 @@ async def update_inventory_item(
     
     db.commit()
     db.refresh(item)
-    return item
+    
+    # Convert to camelCase for frontend
+    result = {
+        'id': item.id,
+        'name': item.name,
+        'location': item.location.value,
+        'type': item.type.value,
+        'quantity': item.quantity,
+        'reorderThreshold': item.reorder_threshold,
+        'unitCost': item.unit_cost,
+        'notes': item.notes,
+        'lastUpdated': item.last_updated.isoformat() if item.last_updated else None
+    }
+    
+    return JSONResponse(content=result)
 
 
 @router.delete("/{item_id}", status_code=status.HTTP_204_NO_CONTENT)

@@ -95,7 +95,7 @@ def seed_database():
             InventoryItem(
                 id="i5",
                 name="Device Model Y",
-                location=Location.GARAGE,
+                location=Location.PRIVATE_STORAGE,
                 type=ItemType.PRODUCT,
                 quantity=15,
                 reorder_threshold=10,

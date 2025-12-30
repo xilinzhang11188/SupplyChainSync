@@ -68,7 +68,7 @@ export const MOCK_INVENTORY: InventoryItem[] = [
   {
     id: 'i5',
     name: 'Device Model Y',
-    location: 'Garage',
+    location: 'Private_Storage',
     type: 'Product',
     quantity: 15,
     reorderThreshold: 10,

@@ -2,13 +2,59 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
 from datetime import timedelta
+import uuid
 from ..database import get_db
-from ..models.user import User
-from ..schemas.user import Token, UserResponse
-from ..utils.auth import verify_password, create_access_token, get_current_user
+from ..models.user import User, UserRole
+from ..schemas.user import Token, UserResponse, UserCreate
+from ..utils.auth import verify_password, create_access_token, get_current_user, get_password_hash
 from ..config import settings
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
+
+
+@router.post("/register", response_model=UserResponse, status_code=status.HTTP_201_CREATED)
+async def register(
+    user_data: UserCreate,
+    db: Session = Depends(get_db)
+):
+    """Register a new user (public endpoint)"""
+    # Check if email already exists
+    existing_user = db.query(User).filter(User.email == user_data.email).first()
+    if existing_user:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Email already registered"
+        )
+    
+    # Determine role based on assigned location
+    # Corporate = Editor (can see all locations)
+    # Specific location = LocationEditor (can only see/edit that location)
+    # No location = Viewer (read-only)
+    if user_data.assigned_location == "Corporate":
+        role = UserRole.EDITOR
+        assigned_location = None  # Corporate users don't have a specific location restriction
+    elif user_data.assigned_location:
+        role = UserRole.LOCATION_EDITOR
+        assigned_location = user_data.assigned_location
+    else:
+        role = UserRole.VIEWER
+        assigned_location = None
+    
+    user = User(
+        id=str(uuid.uuid4()),
+        name=user_data.name,
+        email=user_data.email,
+        role=role,
+        avatar=user_data.avatar,
+        assigned_location=assigned_location,
+        hashed_password=get_password_hash(user_data.password)
+    )
+    
+    db.add(user)
+    db.commit()
+    db.refresh(user)
+    
+    return user
 
 
 @router.post("/login", response_model=Token)

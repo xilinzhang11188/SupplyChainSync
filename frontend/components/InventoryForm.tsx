@@ -81,7 +81,8 @@ const InventoryForm = ({ isOpen, onClose, onSubmit, initialData, title }: Invent
                 <option value="China">China Factory</option>
                 <option value="Mexico">Mexico Assembly</option>
                 <option value="US_DC">US Distribution Center</option>
-                <option value="Garage">Founder's Garage</option>
+                <option value="US_Factory">US Factory</option>
+                <option value="Private_Storage">Private Storage</option>
                 <option value="InTransit">In Transit</option>
               </select>
             </div>

@@ -21,7 +21,7 @@ import {
 import InventoryForm from './InventoryForm';
 
 const InventoryList = () => {
-  const { inventory, addInventoryItem, updateInventoryItem, deleteInventoryItem, logs } = useApp();
+  const { inventory, addInventoryItem, updateInventoryItem, deleteInventoryItem, logs, currentUser } = useApp();
   const [searchTerm, setSearchTerm] = useState('');
   const [locationFilter, setLocationFilter] = useState<Location | 'All'>('All');
   const [typeFilter, setTypeFilter] = useState<ItemType | 'All'>('All');
@@ -44,6 +44,12 @@ const InventoryList = () => {
 
   const handleAdd = () => {
     setEditingItem(undefined);
+    setIsFormOpen(true);
+  };
+
+  const handleEdit = (item: InventoryItem, e: React.MouseEvent) => {
+    e.stopPropagation();
+    setEditingItem(item);
     setIsFormOpen(true);
   };
 
@@ -221,7 +227,8 @@ const InventoryList = () => {
               <option value="China">China</option>
               <option value="Mexico">Mexico</option>
               <option value="US_DC">US DC</option>
-              <option value="Garage">Garage</option>
+              <option value="US_Factory">US Factory</option>
+              <option value="Private_Storage">Private Storage</option>
               <option value="InTransit">In Transit</option>
             </select>
           </div>
@@ -251,7 +258,8 @@ const InventoryList = () => {
                 <th className="p-4 text-sm font-medium text-slate-700">Location</th>
                 <th className="p-4 text-sm font-medium text-slate-700">Type</th>
                 <th className="p-4 text-sm font-medium text-slate-700 text-right">Quantity</th>
-                <th className="p-4 text-sm font-medium text-slate-700 text-right">Value</th>
+                <th className="p-4 text-sm font-medium text-slate-700 text-right">Unit Cost</th>
+                <th className="p-4 text-sm font-medium text-slate-700 text-right">Total Value</th>
                 <th className="p-4 text-sm font-medium text-slate-700 text-center">Status</th>
                 <th className="p-4 text-sm font-medium text-slate-700 text-right">Actions</th>
               </tr>
@@ -275,7 +283,8 @@ const InventoryList = () => {
                         ${item.location === 'China' ? 'bg-red-500/10 text-red-400' :
                           item.location === 'Mexico' ? 'bg-green-500/10 text-green-400' :
                           item.location === 'US_DC' ? 'bg-blue-500/10 text-blue-400' :
-                          item.location === 'Garage' ? 'bg-orange-500/10 text-orange-400' :
+                          item.location === 'US_Factory' ? 'bg-indigo-500/10 text-indigo-400' :
+                          item.location === 'Private_Storage' ? 'bg-orange-500/10 text-orange-400' :
                           'bg-purple-500/10 text-purple-400'}
                       `}>
                         {item.location}
@@ -283,6 +292,7 @@ const InventoryList = () => {
                     </td>
                     <td className="p-4 text-slate-700">{item.type}</td>
                     <td className="p-4 text-right font-mono text-slate-900">{item.quantity.toLocaleString()}</td>
+                    <td className="p-4 text-right font-mono text-slate-600">{formatCurrency(item.unitCost)}</td>
                     <td className="p-4 text-right font-mono text-slate-600">{formatCurrency(item.quantity * item.unitCost)}</td>
                     <td className="p-4 text-center">
                       {isLowStock ? (
@@ -298,6 +308,15 @@ const InventoryList = () => {
                     </td>
                     <td className="p-4 text-right">
                       <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                        {currentUser?.role === 'Admin' && (
+                          <button
+                            onClick={(e) => handleEdit(item, e)}
+                            className="p-2 text-slate-400 hover:text-blue-400 hover:bg-blue-500/10 rounded-lg transition-colors"
+                            title="Edit Item"
+                          >
+                            <Edit size={16} />
+                          </button>
+                        )}
                         <button
                           onClick={(e) => {
                             e.stopPropagation();
@@ -318,13 +337,15 @@ const InventoryList = () => {
                         >
                           <Minus size={16} />
                         </button>
-                        <button
-                          onClick={(e) => handleDelete(item.id, e)}
-                          className="p-2 text-slate-400 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-colors"
-                          title="Delete"
-                        >
-                          <Trash2 size={16} />
-                        </button>
+                        {currentUser?.role === 'Admin' && (
+                          <button
+                            onClick={(e) => handleDelete(item.id, e)}
+                            className="p-2 text-slate-400 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-colors"
+                            title="Delete"
+                          >
+                            <Trash2 size={16} />
+                          </button>
+                        )}
                       </div>
                     </td>
                   </tr>
@@ -332,7 +353,7 @@ const InventoryList = () => {
               })}
               {filteredInventory.length === 0 && (
                 <tr>
-                  <td colSpan={7} className="p-8 text-center text-slate-600">
+                  <td colSpan={8} className="p-8 text-center text-slate-600">
                     No items found matching your filters.
                   </td>
                 </tr>
@@ -375,7 +396,7 @@ const InventoryList = () => {
                   {quantityDialogType === 'in' ? (
                     <>
                       <option value="Vendor">Vendor</option>
-                      {(['China', 'Mexico', 'US_DC', 'Garage', 'InTransit'] as Location[])
+                      {(['China', 'Mexico', 'US_DC', 'US_Factory', 'Private_Storage', 'InTransit'] as Location[])
                         .filter(loc => loc !== selectedItem.location)
                         .map(loc => (
                           <option key={loc} value={loc}>{loc}</option>
@@ -385,7 +406,7 @@ const InventoryList = () => {
                   ) : (
                     <>
                       <option value="Client">Client</option>
-                      {(['China', 'Mexico', 'US_DC', 'Garage', 'InTransit'] as Location[])
+                      {(['China', 'Mexico', 'US_DC', 'US_Factory', 'Private_Storage', 'InTransit'] as Location[])
                         .filter(loc => loc !== selectedItem.location)
                         .map(loc => (
                           <option key={loc} value={loc}>{loc}</option>

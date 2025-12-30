@@ -1,8 +1,8 @@
 "use client";
 
 import React from 'react';
-import ForecastList from '@/components/ForecastList';
+import ForecastSpreadsheet from '@/components/ForecastSpreadsheet';
 
 export default function ForecastsPage() {
-  return <ForecastList />;
+  return <ForecastSpreadsheet />;
 }

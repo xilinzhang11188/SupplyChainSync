@@ -54,7 +54,7 @@
 ### 2.1 Core MVP Features (Priority 0)
 
 **FR-001: Multi-Location Inventory Tracking**
-- **Description:** Track quantities of parts and finished products across all locations (China factory, Mexico assembly, US distribution center, founder's garage, in-transit)
+- **Description:** Track quantities of parts and finished products across all locations (China factory, Mexico assembly, US distribution center, private storage, in-transit)
 - **Entity Type:** User-Generated Content
 - **Operations:** Create items, View current stock, Edit quantities, Delete/Archive items, List/Search/Filter by location/type, Export inventory reports
 - **Key Rules:** Each item has a location, type (part/product), current quantity, reorder threshold; quantity changes logged with timestamp and user
@@ -163,7 +163,7 @@
 
 **InventoryItem**
 - **Type:** User-Generated Content | **Storage:** Backend database
-- **Key Fields:** id, name, location (enum: China/Mexico/US_DC/Garage/InTransit), type (enum: Part/Product), quantity, reorderThreshold, unitCost, notes, createdBy, updatedBy, createdAt, updatedAt
+- **Key Fields:** id, name, location (enum: China/Mexico/US_DC/Private_Storage/InTransit), type (enum: Part/Product), quantity, reorderThreshold, unitCost, notes, createdBy, updatedBy, createdAt, updatedAt
 - **Relationships:** belongs to User (creator), has many InventoryLogs (change history), referenced by Forecasts
 - **Lifecycle:** Full CRUD + Archive + Export; soft delete preserves historical data; quantity changes create audit log entries
 
@@ -246,7 +246,7 @@ No external integrations required for MVP. Future versions may integrate with:
 ### 8.1 MVP Success Definition
 
 The MVP is successful when:
-- ✅ Users can track inventory for parts and products across all 5 locations (China, Mexico, US DC, Garage, In-Transit)
+- ✅ Users can track inventory for parts and products across all 5 locations (China, Mexico, US DC, Private Storage, In-Transit)
 - ✅ Users can manually enter sales forecasts and see immediate stock adequacy warnings
 - ✅ Users can calculate cost of delay for stockout scenarios with accurate financial formulas
 - ✅ Users can bulk upload inventory via Excel and export current state

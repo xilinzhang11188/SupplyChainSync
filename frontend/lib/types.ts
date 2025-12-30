@@ -1,4 +1,4 @@
-export type UserRole = 'Admin' | 'Editor' | 'Viewer';
+export type UserRole = 'Admin' | 'Editor' | 'LocationEditor' | 'Viewer';
 
 export interface User {
   id: string;
@@ -6,9 +6,10 @@ export interface User {
   email: string;
   role: UserRole;
   avatar?: string;
+  assigned_location?: string | null;
 }
 
-export type Location = 'China' | 'Mexico' | 'US_DC' | 'Garage' | 'InTransit';
+export type Location = 'China' | 'Mexico' | 'US_DC' | 'US_Factory' | 'Private_Storage' | 'InTransit';
 export type ItemType = 'Part' | 'Product';
 
 export interface InventoryItem {

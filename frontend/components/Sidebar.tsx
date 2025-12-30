@@ -14,7 +14,8 @@ import {
   Settings,
   LogOut,
   Menu,
-  X
+  X,
+  ShoppingCart
 } from 'lucide-react';
 
 const Sidebar = ({ isOpen, setIsOpen }: { isOpen: boolean; setIsOpen: (open: boolean) => void }) => {
@@ -30,6 +31,7 @@ const Sidebar = ({ isOpen, setIsOpen }: { isOpen: boolean; setIsOpen: (open: boo
   const navItems = [
     { name: 'Dashboard', href: '/', icon: LayoutDashboard },
     { name: 'Inventory', href: '/inventory', icon: Package },
+    { name: 'Sales History', href: '/sales', icon: ShoppingCart },
     { name: 'Forecasts', href: '/forecasts', icon: TrendingUp },
     { name: 'Cost Calculator', href: '/calculator', icon: Calculator },
     { name: 'Bulk Operations', href: '/bulk', icon: Upload },

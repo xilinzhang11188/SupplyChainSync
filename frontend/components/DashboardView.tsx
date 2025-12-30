@@ -16,12 +16,16 @@ import {
 import { AlertTriangle, DollarSign, Package, TrendingUp, Activity } from 'lucide-react';
 
 const DashboardView = () => {
-  const { inventory, forecasts, logs } = useApp();
+  const { inventory, forecasts, logs, currentUser } = useApp();
 
   const totalValue = calculateTotalValue(inventory);
   const lowStockItems = getLowStockItems(inventory);
   const adequacy = getStockAdequacy(inventory, forecasts);
   const alertsCount = lowStockItems.length + adequacy.filter(a => a.isShort).length;
+
+  // Determine if user is location-specific
+  const isLocationEditor = currentUser?.role === 'LocationEditor' && currentUser?.assigned_location;
+  const locationLabel = isLocationEditor ? ` (${currentUser.assigned_location})` : '';
 
   // Prepare chart data: Inventory Value by Location
   const locationData = inventory.reduce((acc, item) => {
@@ -61,7 +65,9 @@ const DashboardView = () => {
             <div className="p-3 bg-blue-100 rounded-xl text-blue-600">
               <DollarSign size={24} />
             </div>
-            <span className="text-slate-600 font-medium">Total Inventory Value</span>
+            <span className="text-slate-600 font-medium">
+              {isLocationEditor ? 'Location' : 'Total'} Inventory Value{locationLabel}
+            </span>
           </div>
           <h3 className="text-3xl font-bold text-slate-900">{formatCurrency(totalValue)}</h3>
           <p className="text-sm text-blue-600 mt-2 flex items-center gap-1">
@@ -94,11 +100,13 @@ const DashboardView = () => {
             <div className="p-3 bg-purple-100 rounded-xl text-purple-600">
               <Package size={24} />
             </div>
-            <span className="text-slate-600 font-medium">Total Items</span>
+            <span className="text-slate-600 font-medium">
+              {isLocationEditor ? 'Location' : 'Total'} Items{locationLabel}
+            </span>
           </div>
           <h3 className="text-3xl font-bold text-slate-900">{inventory.length}</h3>
           <p className="text-sm text-purple-600 mt-2">
-            Across 5 locations
+            {isLocationEditor ? `At ${currentUser.assigned_location}` : 'Across all locations'}
           </p>
         </div>
 
