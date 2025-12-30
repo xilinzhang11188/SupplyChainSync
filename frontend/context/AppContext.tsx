@@ -4,6 +4,9 @@ import React, { createContext, useContext, useState, useEffect, ReactNode } from
 import { InventoryItem, SalesForecast, User, InventoryLog, CostCalculation } from '../lib/types';
 import { MOCK_INVENTORY, MOCK_FORECASTS, MOCK_USERS, MOCK_LOGS } from '../lib/mockData';
 
+// Get API URL from environment variable, fallback to localhost for development
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+
 interface AppContextType {
   currentUser: User | null;
   isAuthenticated: boolean;
@@ -50,7 +53,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     }
 
     try {
-      const response = await fetch('http://localhost:8000/api/inventory', {
+      const response = await fetch(`${API_URL}/api/inventory`, {
         headers: {
           'Authorization': `Bearer ${token}`,
         },
@@ -79,7 +82,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
 
     try {
       // Fetch all inventory items to get their logs
-      const inventoryResponse = await fetch('http://localhost:8000/api/inventory', {
+      const inventoryResponse = await fetch(`${API_URL}/api/inventory`, {
         headers: {
           'Authorization': `Bearer ${token}`,
         },
@@ -92,7 +95,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
         const allLogs: InventoryLog[] = [];
         for (const item of items) {
           try {
-            const logsResponse = await fetch(`http://localhost:8000/api/inventory/${item.id}/logs`, {
+            const logsResponse = await fetch(`${API_URL}/api/inventory/${item.id}/logs`, {
               headers: {
                 'Authorization': `Bearer ${token}`,
               },
@@ -161,7 +164,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
       formData.append('username', email); // OAuth2 uses 'username' field
       formData.append('password', password);
 
-      const response = await fetch('http://localhost:8000/api/auth/login', {
+      const response = await fetch(`${API_URL}/api/auth/login`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/x-www-form-urlencoded',
@@ -177,7 +180,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
         localStorage.setItem('scmsync_token', token);
         
         // Fetch user info
-        const userResponse = await fetch('http://localhost:8000/api/auth/me', {
+        const userResponse = await fetch(`${API_URL}/api/auth/me`, {
           headers: {
             'Authorization': `Bearer ${token}`,
           },
@@ -226,7 +229,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
         notes: itemData.notes || null,
       };
 
-      const response = await fetch('http://localhost:8000/api/inventory', {
+      const response = await fetch(`${API_URL}/api/inventory`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -265,7 +268,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
       if (updates.unitCost !== undefined) backendUpdates.unit_cost = updates.unitCost;
       if (updates.notes !== undefined) backendUpdates.notes = updates.notes;
 
-      const response = await fetch(`http://localhost:8000/api/inventory/${id}?note=${encodeURIComponent(note || '')}`, {
+      const response = await fetch(`${API_URL}/api/inventory/${id}?note=${encodeURIComponent(note || '')}`, {
         method: 'PUT',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -294,7 +297,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     if (!token) return;
 
     try {
-      const response = await fetch(`http://localhost:8000/api/inventory/${id}`, {
+      const response = await fetch(`${API_URL}/api/inventory/${id}`, {
         method: 'DELETE',
         headers: {
           'Authorization': `Bearer ${token}`,
