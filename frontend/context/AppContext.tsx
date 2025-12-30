@@ -120,6 +120,9 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
 
   // Check for stored auth on mount
   useEffect(() => {
+    // Only access localStorage in the browser
+    if (typeof window === 'undefined') return;
+    
     const storedUser = localStorage.getItem('scmsync_user');
     const storedToken = localStorage.getItem('scmsync_token');
     
