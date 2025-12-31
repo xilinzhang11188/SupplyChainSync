@@ -27,11 +27,11 @@ async def register(
         )
     
     # Determine role based on assigned location
-    # Corporate = Editor (can see all locations)
+    # Corporate = Admin (can see and edit all locations including forecasts)
     # Specific location = LocationEditor (can only see/edit that location)
     # No location = Viewer (read-only)
     if user_data.assigned_location == "Corporate":
-        role = UserRole.EDITOR
+        role = UserRole.ADMIN
         assigned_location = None  # Corporate users don't have a specific location restriction
     elif user_data.assigned_location:
         role = UserRole.LOCATION_EDITOR
