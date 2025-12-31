@@ -63,7 +63,7 @@ export default function LoginPage() {
           email,
           password,
           assigned_location: location || null,
-          role: location ? 'LocationEditor' : 'Viewer',
+          role: location === 'Corporate' ? 'Admin' : location ? 'LocationEditor' : 'Viewer',
           avatar: null
         }),
       });
