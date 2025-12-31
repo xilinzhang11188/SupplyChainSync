@@ -5,6 +5,9 @@ import { useRouter } from 'next/navigation';
 import { useApp } from '../../context/AppContext';
 import { Package, LogIn, UserPlus } from 'lucide-react';
 
+// Get API URL from environment variable
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+
 export default function LoginPage() {
   const router = useRouter();
   const { login } = useApp();
@@ -50,7 +53,7 @@ export default function LoginPage() {
 
     try {
       // Call register API endpoint
-      const response = await fetch('http://localhost:8000/api/auth/register', {
+      const response = await fetch(`${API_URL}/api/auth/register`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
