@@ -19,6 +19,16 @@ FastAPI-based backend for Supply Chain Management & Synchronization system.
 - **JWT**: JSON Web Tokens for authentication
 - **SQLite**: Database (easily switchable to PostgreSQL/MySQL)
 
+## Data Persistence
+
+**IMPORTANT**: Your data (users, inventory, forecasts) is stored in `scmsync.db` and is now **permanently preserved**.
+
+- ✅ The database file is tracked by git
+- ✅ Your account and data will persist across restarts
+- ✅ No automatic cleanup or deletion occurs
+
+For detailed information about database management and backups, see [`DATABASE_PERSISTENCE.md`](DATABASE_PERSISTENCE.md).
+
 ## Setup
 
 ### Prerequisites
